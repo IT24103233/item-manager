@@ -8,7 +8,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       price: "",
       description: "",
       imageUrl: "",
-      discountPercentage: "",
+      couponCode: "",
     }
   );
 
@@ -22,7 +22,6 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
     onSubmit({
       ...formData,
       price: Number(formData.price),
-      discountPercentage: Number(formData.discountPercentage) || 0,
     });
   };
 
@@ -57,14 +56,12 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       <label>Image URL</label>
       <input name="imageUrl" value={formData.imageUrl} onChange={handleChange} />
 
-      <label>Discount Percentage (%)</label>
+      <label>Coupon Code</label>
       <input
-        type="number"
-        name="discountPercentage"
-        value={formData.discountPercentage}
+        type="text"
+        name="couponCode"
+        value={formData.couponCode}
         onChange={handleChange}
-        min="0"
-        max="100"
       />
 
       <button className="btn primary" type="submit">{submitText}</button>
